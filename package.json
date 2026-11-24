@@ -6,6 +6,11 @@
   "bin": {
     "pesadao": "./index.js"
   },
+  "files": [
+    "index.js",
+    "ascii-frames.json",
+    "ascii-art.txt"
+  ],
   "scripts": {
     "postinstall": "./index.js"
   },
