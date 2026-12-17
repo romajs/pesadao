@@ -1,7 +1,7 @@
 {
   "name": "pesadao",
-  "version": "2.0.0-alpha.1",
-  "description": "",
+  "version": "2.0.0",
+  "description": "The heaviest meme on your terminal.",
   "main": "index.js",
   "bin": {
     "pesadao": "./index.js"
@@ -9,16 +9,13 @@
   "files": [
     "index.js",
     "ascii-frames.json",
+    "ansi-art.txt",
+    "ansi-color.txt",
+    "pesadao.png",
+    "pesadao-color-256.png",
+    "pesadao-pixel.png",
+    "pesadao-pixel-color.png",
     "ascii-art.txt"
   ],
-  "scripts": {
-    "postinstall": "./index.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "MIT",
-  "dependencies": {
-    "fs": "0.0.1-security",
-    "path": "^0.12.7"
-  }
+  "license": "MIT"
 }
