@@ -1,6 +1,6 @@
 {
   "name": "pesadao",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "The heaviest meme on your terminal.",
   "main": "index.js",
   "bin": {
@@ -11,6 +11,7 @@
     "ascii-frames.json",
     "ansi-art.txt",
     "ansi-color.txt",
+    "ansi/*-44x18.ansi",
     "pesadao.png",
     "pesadao-color-256.png",
     "pesadao-pixel.png",

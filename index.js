@@ -6,7 +6,7 @@ const path = require('path')
 const args = process.argv.slice(2)
 
 if (args.includes('--help') || args.includes('-h')) {
-  process.stdout.write('Uso: pesadao [--color] [--pixelated] | --ascii | --animate (-a)\n')
+  process.stdout.write('Uso: pesadao [--color] [--pixelated | --ansi] | --ascii | --animate (-a)\n')
 } else if (args.includes('--animate') || args.includes('-a')) {
   animate()
 } else {
@@ -17,9 +17,15 @@ function renderStatic () {
   const noColor = 'NO_COLOR' in process.env || process.env.TERM === 'dumb'
   const color = args.includes('--color')
   const pixelated = args.includes('--pixelated')
-  const forceArt = color || pixelated || 'FORCE_COLOR' in process.env
+  const ansi = args.includes('--ansi')
+  const forceArt = color || pixelated || ansi || 'FORCE_COLOR' in process.env
   if (args.includes('--ascii') || (!forceArt && (noColor || !process.stdout.isTTY))) {
     return process.stdout.write(fs.readFileSync(path.join(__dirname, 'ascii-art.txt')))
+  }
+
+  if (ansi) {
+    const file = color ? 'pesadao-pixel-color-44x18.ansi' : 'pesadao-pixel-44x18.ansi'
+    return process.stdout.write(fs.readFileSync(path.join(__dirname, 'ansi', file)))
   }
 
   const inlineImage = process.stdout.isTTY && process.env.TERM_PROGRAM === 'iTerm.app' &&
