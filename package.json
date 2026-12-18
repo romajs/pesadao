@@ -1,13 +1,18 @@
 {
   "name": "pesadao",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "The heaviest meme on your terminal.",
   "main": "index.js",
   "bin": {
     "pesadao": "./index.js"
   },
+  "scripts": {
+    "test": "node test/cli.js"
+  },
   "files": [
     "index.js",
+    "lib/*.js",
+    "ansi/pesadao-pixel-color.ansi",
     "ascii-frames.json",
     "ansi-art.txt",
     "ansi-color.txt",

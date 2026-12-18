@@ -3,23 +3,41 @@
 const fs = require('fs')
 const path = require('path')
 
-const args = process.argv.slice(2)
+const { parse, help } = require('./lib/options')
+const { bubble, message } = require('./lib/speech')
 
-if (args.includes('--help') || args.includes('-h')) {
-  process.stdout.write('Uso: pesadao [--color] [--pixelated | --ansi] | --ascii | --animate (-a)\n')
-} else if (args.includes('--animate') || args.includes('-a')) {
-  animate()
-} else {
-  renderStatic()
+process.stdout.on('error', err => {
+  if (err.code !== 'EPIPE') throw err
+  process.exit(0)
+})
+
+try {
+  main(parse(process.argv.slice(2)))
+} catch (err) {
+  process.stderr.write('pesadao: ' + err.message + '\n')
+  process.exitCode = 1
 }
 
-function renderStatic () {
+function main (options) {
+  if (options.help) return process.stdout.write(help())
+  if (options.say !== undefined) {
+    const stdin = options.say === null && !process.stdin.isTTY
+    options.say = message(stdin ? fs.readFileSync(0, 'utf8') : options.say || '')
+  }
+  if (options.effects.size || options.animate || options.random) {
+    return require('./lib/player').playback(options, process.stdout, process.stdin)
+  }
+  if (options.say) {
+    const width = options.ansi || options.ascii ? 44 : 32
+    process.stdout.write(bubble(options.say, Math.min(width, process.stdout.columns || 80)).join('\n') + '\n')
+  }
+  renderStatic(options)
+}
+
+function renderStatic ({ ascii, color, pixelated, ansi }) {
   const noColor = 'NO_COLOR' in process.env || process.env.TERM === 'dumb'
-  const color = args.includes('--color')
-  const pixelated = args.includes('--pixelated')
-  const ansi = args.includes('--ansi')
   const forceArt = color || pixelated || ansi || 'FORCE_COLOR' in process.env
-  if (args.includes('--ascii') || (!forceArt && (noColor || !process.stdout.isTTY))) {
+  if (ascii || (!forceArt && (noColor || !process.stdout.isTTY))) {
     return process.stdout.write(fs.readFileSync(path.join(__dirname, 'ascii-art.txt')))
   }
 
@@ -42,28 +60,4 @@ function renderStatic () {
     const file = color ? 'ansi-color.txt' : 'ansi-art.txt'
     process.stdout.write(fs.readFileSync(path.join(__dirname, file)))
   }
-}
-
-function animate () {
-  const frames = require('./ascii-frames.json')
-  let frame = 0
-
-  process.stdout.write('\u001b[2J\u001b[?25l')
-
-  const timer = setInterval(() => {
-    process.stdout.write(`\u001b[H${frames[frame % frames.length]}\u001b[J`)
-    frame += 1
-
-    if (frame === frames.length * 2) finish()
-  }, 100)
-
-  function finish () {
-    clearInterval(timer)
-    process.stdout.write('\u001b[?25h')
-  }
-
-  process.once('SIGINT', () => {
-    finish()
-    process.exit(130)
-  })
 }
