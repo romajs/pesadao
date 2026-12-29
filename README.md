@@ -1,6 +1,8 @@
-# pesadao
+# <img src="assets/icons/pesadao-terminal.png" alt="Pesadão icon" width="30" height="30"> pesadao
 
 The heaviest meme on your terminal.
+
+[![Platform: macOS | Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-blue.svg)](https://github.com/romajs/pesadao)
 
 ![Pesadão rendered by node index --ansi --color](./ansi/preview.png)
 
